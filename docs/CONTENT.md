@@ -43,6 +43,11 @@ Shared media/text helpers live in [`app/domain/wp/`](../app/domain/wp/) (`emptyT
 
 [`normalizeAboutPage`](../app/domain/about/normalizeAbout.ts) maps page `about` → `AboutPage`. Empty `about-repeater` → `[]` (hide skills) — **no PHP demo-skill fallback**. Empty photo → no placeholder image.
 
+The About skills and working-method copy is owned by WordPress, not the repository.
+Edit the corresponding `about-repeater` and `about-repeater_en` rows together when
+changing both languages; each row has its own title and rich-text body. Regenerate and
+deploy the static site to publish the changes.
+
 [`normalizeContactPage`](../app/domain/contacts/normalizeContacts.ts) maps ACF options → `ContactPage`. Empty / false `weblaba_contacts` → `[]` (no PHP Telegram+phone fallback). Rows without `label` or `url` are dropped; unknown `icon` → `link`. RU only.
 
 [`normalizeHeroTagCloud`](../app/domain/hero/normalizeHeroTagCloud.ts) maps ACF `hero_tag_cloud` → `HeroTag[]`. Empty / false repeater → `[]`. Rows without `label` are dropped; unknown `tier` → `secondary`. Rendered as a decorative Troika cloud around the molecule ([`TagCloud.ts`](../app/lib/molecular/TagCloud.ts)).
