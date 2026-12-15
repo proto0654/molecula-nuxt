@@ -108,8 +108,7 @@ Motion choreography (chain vs viewport, `--reveal-cap`, `--enter-stagger`) lives
 | Archive / service detail footer | Separator above Previous only (`.case-nav__prev`); case NEXT uses marker rail |
 | Case sections | Marker rail (`editorial` / `visual` tone); NEXT footer same as editorial |
 | Case CMS prose | Subheading partial rules; `ul`/`ol` item separators |
-| About | Number and title in cols 1-4, description and contact link in cols 5-12. Stack the heading above the description on phones. Keep each row in the shared listing sequence. |
-| Contact / services body | `.archive-row--detail` text rows (same listing language) |
+| About / contact / services body | `.archive-row--detail` text rows (same listing language) |
 | Mobile nav overlay | Item separators |
 
 New listings, sections, or footer blocks **must** use this language — not a one-off border, not a new animation curve.
