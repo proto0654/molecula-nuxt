@@ -27,7 +27,7 @@ Live response notes: [`api-real-response.md`](api-real-response.md).
 | `services.ts` | posts by ids, service by slug, slim index, slugs |
 | `options.ts` | ACF theme options (`/acf/v3/options/options`) — RU chrome for services + contacts + hero tag cloud |
 | `menus.ts` | `menus/v1` only (core `/wp/v2/menus` is 401) |
-| `pages.ts` / `media.ts` | page by slug (`_embed=wp:term` for about tags) / media |
+| `pages.ts` / `media.ts` | page by slug / media |
 
 Base URL: `runtimeConfig.public.wpApiBase` (`NUXT_PUBLIC_WP_API_BASE`). Build/prerender falls back to env via `getWpApiBaseFromEnv()`.
 
@@ -43,7 +43,9 @@ Shared media/text helpers live in [`app/domain/wp/`](../app/domain/wp/) (`emptyT
 
 [`normalizeAboutPage`](../app/domain/about/normalizeAbout.ts) maps page `about` → `AboutPage`. Empty `about-repeater` → `[]` (hide skills) — **no PHP demo-skill fallback**. Empty photo → no placeholder image.
 
-The About skills and working-method copy is owned by WordPress, not the repository.
+The About intro introduces the author and the types of projects he takes on.
+Use the WordPress repeater for business needs, examples and ways of working.
+Keep the technology summary last by ordering the rows in the editor.
 Edit the corresponding `about-repeater` and `about-repeater_en` rows together when
 changing both languages; each row has its own title and rich-text body. Regenerate and
 deploy the static site to publish the changes.
@@ -75,7 +77,7 @@ Rules:
 | `/portfolio/[slug]` | `CaseShell` + [`usePortfolioCaseNav`](../app/composables/usePortfolioCaseNav.ts) (CASE / NN + prev/next within shelf) + video hero + case accent + Overview / Interface (`landing_screen`+repeater) / Mobile / Slices / NEXT; archive return (Index, footer, hero menu «Портфолио») restores shelf + pagination when opened from archive row |
 | `/services` | `useServices(page)` — full-list SSG payload, client `?page=` slice; editorial rows **without** the case visual system; same archive pagination scroll gate |
 | `/services/[slug]` | `ArchiveShell` (`SERVICE / NN`) + Index kicker + title/tags + intro + offer repeater (`archive-list` rows: index, price meta, hover line/arrow, body + order CTA) + [`ArchiveDetailNav`](../app/components/archive/DetailNav.vue) |
-| `/about` | `ArchiveShell` + Index kicker + title/tags + optional photo + intro + skills repeater (`archive-list`) + CTA → `/contact` |
+| `/about` | `ArchiveShell` + Index kicker + title + optional photo + intro + numbered project examples and capabilities (`archive-list`) + CTA → `/contact` |
 | `/contact` | `ArchiveShell` + Index kicker «Контакты» + intro (`contact_popup_text`) + optional H2 (`contact_popup_title`) + contacts (`ContactArchiveRow` / `archive-list`) |
 | `/privacy-policy` | WP page `privacy-policy` on `ArchiveShell`; linked from footer cookie HTML; prerendered + sitemap |
 
@@ -83,7 +85,7 @@ Hero: video only (flat). Interface = `landing_screen` (index 0) + repeater — d
 
 Service detail composition: Index kicker + `SERVICE / NN` when indexed → intro if content → offers if rows (`services_section_heading` H2 only when both heading and rows exist) → NEXT via `ArchiveDetailNav` with `sectionIndex={1}` (case-style `01 / См. также` rail) + service next/prev labels. Price in row meta (`от` + amount); order CTA in row body when `cf_price` is set. Chrome strings from theme options: `services_section_heading`, `services_price_from` (fallback «от»), `hero_order_label` (fallback «Заказать»), `services_nav_next_label` / `services_nav_prev_label` (fallback «Следующая/Предыдущая услуга»).
 
-About order: Index kicker + H1 + tags → optional photo → intro if content → skills if rows (H2 `about_section_title` only if title and rows; `archive-list` with numbered rows) → CTA if `about_cta_label`.
+About rows use the shared [listing reveal](MOTION.md) for the divider, number, title and description. The H2 requires both `about_section_title` and rows. The CTA uses the same reveal sequence when `about_cta_label` is set.
 
 Contact order: Index kicker + H1 → intro if text → optional H2 + contacts if rows. Detail repeaters use `archive-row--detail` (dividers between items only — no bottom hairline on last row).
 

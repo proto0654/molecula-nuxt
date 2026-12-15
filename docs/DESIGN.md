@@ -108,7 +108,8 @@ Motion choreography (chain vs viewport, `--reveal-cap`, `--enter-stagger`) lives
 | Archive / service detail footer | Separator above Previous only (`.case-nav__prev`); case NEXT uses marker rail |
 | Case sections | Marker rail (`editorial` / `visual` tone); NEXT footer same as editorial |
 | Case CMS prose | Subheading partial rules; `ul`/`ol` item separators |
-| About / contact / services body | `.archive-row--detail` text rows (same listing language) |
+| About | Number and title in cols 1-4, description and contact link in cols 5-12. Stack the heading above the description on phones. Keep each row in the shared listing sequence. |
+| Contact / services body | `.archive-row--detail` text rows (same listing language) |
 | Mobile nav overlay | Item separators |
 
 New listings, sections, or footer blocks **must** use this language — not a one-off border, not a new animation curve.
@@ -136,7 +137,7 @@ All detail pages share one hero system: [`.editorial-hero`](../app/components/Ed
 
 Desktop: `1fr 1fr` grid (`≥1024px`), both columns vertically centered. Unified typography inside `.editorial-hero__content` (`--text-hero-title`, `--editorial-hero-title-leading`, `--editorial-hero-content-gap`). Media uses `object-fit: cover` inside the frame.
 
-Frame aspect: video native ratio when known, else `16 / 9`. **About exception** (`variant="about"`): always `1 / 1` on all breakpoints; media inset preserved on all sides. **Other detail pages** on mobile (`<1024px`): `.editorial-hero--bleed-mobile` — media breaks out to full viewport width (`100vw`); vertical inset kept, horizontal inset removed.
+Frame aspect: video native ratio when known, else `16 / 9`. **About exception** (`variant="about"`): always `1 / 1` on all breakpoints; cap the portrait at `--editorial-hero-media-max-about` on all screens and keep the stacked layout inset on all sides. **Other detail pages** on mobile (`<1024px`): `.editorial-hero--bleed-mobile` — media breaks out to full viewport width (`100vw`); vertical inset kept, horizontal inset removed.
 
 Frame outline enters via four sequential edge draws ([`MOTION.md`](MOTION.md)); media fill fades after the draw. Aspect-ratio box reserves space before video metadata loads.
 

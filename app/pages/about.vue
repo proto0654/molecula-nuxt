@@ -39,7 +39,7 @@ const indexKicker = useUiString('chrome_index_kicker');
 </script>
 
 <template>
-  <ArchiveShell :revealing="revealing">
+  <ArchiveShell :revealing="revealing" body-class="about-page">
     <p v-if="pending && !page" class="archive-status">Loading…</p>
 
     <p
@@ -55,11 +55,6 @@ const indexKicker = useUiString('chrome_index_kicker');
         <header class="archive-heading">
           <p class="archive-heading__kicker">{{ indexKicker }}</p>
           <SiteScrambleTitle class="archive-heading__title" :text="titlePlain" />
-          <ul v-if="page.tags.length" class="editorial-header__tags">
-            <li v-for="tag in page.tags" :key="tag" class="editorial-header__tag">
-              {{ tag }}
-            </li>
-          </ul>
         </header>
 
         <div

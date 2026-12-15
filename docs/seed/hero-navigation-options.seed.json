@@ -13,14 +13,14 @@
     },
     {
       "nav_id": "about",
-      "label": "О нас",
+      "label": "Обо мне",
       "label_en": "About",
-      "usp": "Архитектура, UI и код в одних руках",
-      "blurb": "Один инженер вместо агентства — прямой контакт и ясный результат",
-      "blurb_cta": ", чтобы узнать стек",
-      "usp_en": "Architecture, UI, and code in one pair of hands",
-      "blurb_en": "One engineer instead of an agency — direct contact and a clear result",
-      "blurb_cta_en": ", to learn the stack"
+      "usp": "Сайты и сервисы под ключ",
+      "blurb": "От первой встречи до запуска вы работаете со мной",
+      "blurb_cta": ", чтобы познакомиться",
+      "usp_en": "Websites and apps from start to launch",
+      "blurb_en": "Work directly with me from our first call to launch",
+      "blurb_cta_en": "to get to know me"
     },
     {
       "nav_id": "services",
