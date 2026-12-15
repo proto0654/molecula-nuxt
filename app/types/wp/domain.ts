@@ -127,6 +127,7 @@ export type AboutPage = {
   title: string;
   contentHtml: string | null;
   photo: CaseImage | null;
+  tags: string[];
   sectionTitle: string | null;
   skills: AboutSkill[];
   ctaLabel: string | null;

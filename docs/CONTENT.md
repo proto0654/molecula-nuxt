@@ -27,7 +27,7 @@ Live response notes: [`api-real-response.md`](api-real-response.md).
 | `services.ts` | posts by ids, service by slug, slim index, slugs |
 | `options.ts` | ACF theme options (`/acf/v3/options/options`) — RU chrome for services + contacts + hero tag cloud |
 | `menus.ts` | `menus/v1` only (core `/wp/v2/menus` is 401) |
-| `pages.ts` / `media.ts` | page by slug / media |
+| `pages.ts` / `media.ts` | page by slug (`_embed=wp:term` for about tags) / media |
 
 Base URL: `runtimeConfig.public.wpApiBase` (`NUXT_PUBLIC_WP_API_BASE`). Build/prerender falls back to env via `getWpApiBaseFromEnv()`.
 
@@ -77,7 +77,7 @@ Rules:
 | `/portfolio/[slug]` | `CaseShell` + [`usePortfolioCaseNav`](../app/composables/usePortfolioCaseNav.ts) (CASE / NN + prev/next within shelf) + video hero + case accent + Overview / Interface (`landing_screen`+repeater) / Mobile / Slices / NEXT; archive return (Index, footer, hero menu «Портфолио») restores shelf + pagination when opened from archive row |
 | `/services` | `useServices(page)` — full-list SSG payload, client `?page=` slice; editorial rows **without** the case visual system; same archive pagination scroll gate |
 | `/services/[slug]` | `ArchiveShell` (`SERVICE / NN`) + Index kicker + title/tags + intro + offer repeater (`archive-list` rows: index, price meta, hover line/arrow, body + order CTA) + [`ArchiveDetailNav`](../app/components/archive/DetailNav.vue) |
-| `/about` | `ArchiveShell` + Index kicker + title + optional photo + intro + numbered project examples and capabilities (`archive-list`) + CTA → `/contact` |
+| `/about` | `ArchiveShell` + Index kicker + title/tags + optional photo + intro + numbered project examples and capabilities (`archive-list`) + CTA → `/contact` |
 | `/contact` | `ArchiveShell` + Index kicker «Контакты» + intro (`contact_popup_text`) + optional H2 (`contact_popup_title`) + contacts (`ContactArchiveRow` / `archive-list`) |
 | `/privacy-policy` | WP page `privacy-policy` on `ArchiveShell`; linked from footer cookie HTML; prerendered + sitemap |
 

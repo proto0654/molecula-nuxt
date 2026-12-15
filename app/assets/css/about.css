@@ -1,44 +1,12 @@
 /* About — archive layout. */
 
-/* Keep scrolling copy legible below the fixed navigation. */
-.about-page::before {
-  content: '';
-  position: fixed;
-  inset: 0 0 auto;
-  height: calc(var(--case-pad-y) + env(safe-area-inset-top, 0px));
-  z-index: var(--z-header);
-  pointer-events: none;
-  backdrop-filter: blur(var(--hud-chrome-pad));
-  mask-image: linear-gradient(black 65%, transparent);
-}
-
-.about-page .editorial-hero {
-  margin-bottom: 0;
-}
-
-.about-page .editorial-hero-media {
-  max-width: var(--editorial-hero-media-max-about);
-}
-
-.about-page .editorial-hero__content {
-  margin-top: 0;
-}
-
 .editorial-hero--about .editorial-hero__aside {
-  padding: var(--case-space-visual) var(--editorial-hero-media-inset-about);
+  padding: var(--editorial-hero-media-inset-about);
 }
 
 @media (min-width: 1024px) {
   .editorial-hero--about .editorial-hero__aside {
     padding: var(--editorial-hero-media-inset-about-desktop);
-  }
-}
-
-@media (min-width: 768px) and (max-width: 1023px) {
-  /* The horizontal scrollbar compensation uses a percentage of the width.
-     Use the vertical inset for the top edge on portrait tablets. */
-  .app-shell:has(.about-page) .molecular-chrome:not(.is-home) .site-header {
-    top: var(--case-chrome-top);
   }
 }
 
@@ -70,16 +38,10 @@ html.js-enabled .archive-page.is-revealing .about-cta.is-revealed[data-reveal='i
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html.js-enabled .archive-page.is-revealing .about-page :is(
-    .archive-heading__kicker, .archive-intro, .editorial-section-title,
-    .editorial-hero-media__edge, .editorial-hero-media__fill,
-    .archive-row.is-revealed .archive-row__link,
-    .archive-row.is-revealed .archive-row__line,
-    .about-cta.is-revealed
-  ),
-  html.js-enabled .archive-page.is-revealing .about-page .archive-row.is-revealed::before {
+  html.js-enabled .archive-page .about-cta {
     opacity: 1;
     transform: none;
     animation: none;
+    pointer-events: auto;
   }
 }

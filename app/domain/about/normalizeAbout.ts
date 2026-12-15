@@ -7,6 +7,7 @@ import {
   emptyToNull,
   stripHtmlToPlain,
   normalizeAcfImage,
+  embeddedTagNames,
 } from '~/domain/wp';
 
 function isAboutAcf(acf: WpPage['acf']): acf is AboutAcf {
@@ -62,6 +63,7 @@ export function normalizeAboutPage(
     ),
     contentHtml: pickLocalized(locale, ruContent, enContent),
     photo: normalizeAcfImage(acf.about_photo),
+    tags: embeddedTagNames(page._embedded?.['wp:term']),
     sectionTitle: pickLocalized(
       locale,
       emptyToNull(acf.about_section_title),
