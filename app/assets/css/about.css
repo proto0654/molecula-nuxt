@@ -14,6 +14,11 @@
   margin: 0;
 }
 
+.about-cta__services {
+  display: inline-block;
+  margin-inline-start: 1.5rem;
+}
+
 /* Entrance — pose-gated fade-up (fallback for late WP data; docs/MOTION.md). */
 html.js-enabled .archive-page:not(.is-revealing) .about-cta {
   opacity: 0;

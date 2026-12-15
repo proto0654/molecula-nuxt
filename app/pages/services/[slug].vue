@@ -158,6 +158,9 @@ const introHtml = computed(() =>
   service.value?.contentHtml ? demoteCmsH1(service.value.contentHtml) : null,
 );
 
+const { localizedPath } = useLocale();
+const aboutLabel = useUiString('header_about_label');
+
 const heroMedia = computed(() =>
   service.value
     ? resolveServiceHeroMedia(service.value.featuredImage, titlePlain.value)
@@ -210,6 +213,10 @@ usePageSeo({
       </EditorialHero>
 
       <ServiceOffers :service="service" :chrome="chrome" />
+
+      <p class="editorial-section" data-enter="tail">
+        <NuxtLink :to="localizedPath('/about')" class="editorial-cta-link">{{ aboutLabel }}</NuxtLink>
+      </p>
 
       <ArchiveDetailNav
         :section-index="navSectionIndex"

@@ -87,6 +87,10 @@ Service detail composition: Index kicker + `SERVICE / NN` when indexed → intro
 
 About rows use the shared [listing reveal](MOTION.md) for the divider, number, title and description. The H2 requires both `about_section_title` and rows. The CTA uses the same reveal sequence when `about_cta_label` is set.
 
+About links to the services archive alongside its contact CTA. Service details link
+back to About before detail navigation. These are locale-aware `NuxtLink` routes,
+so the persistent molecule receives the same route changes as header navigation.
+
 Contact order: Index kicker + H1 → intro if text → optional H2 + contacts if rows. Detail repeaters use `archive-row--detail` (dividers between items only — no bottom hairline on last row).
 
 SEO: [`usePageSeo`](../app/composables/usePageSeo.ts) on all routes — title (`— WebLaba` suffix except home full title), description, OG/Twitter, canonical. Home copy in [`homeSeo.ts`](../app/domain/seo/homeSeo.ts) (from live weblaba.ru Yoast). WP titles/excerpts via [`htmlToPlainText`](../app/domain/wp/htmlPlain.ts) (entity decode). Build writes `robots.txt` + `sitemap.xml` — see [`SEO.md`](SEO.md).

@@ -71,7 +71,7 @@ const indexKicker = useUiString('chrome_index_kicker');
 
       <AboutSkills :page="page" />
 
-      <AboutCta v-if="page.ctaLabel" :label="page.ctaLabel" />
+      <AboutCta :label="page.ctaLabel" />
     </template>
   </ArchiveShell>
 </template>
