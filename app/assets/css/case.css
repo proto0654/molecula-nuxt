@@ -1393,9 +1393,9 @@ html.js-enabled .case-page.is-revealing
   color: var(--color-ink-bright);
 }
 
-.case-content__prose :is(ul, ol, .wp-block-list),
-.case-mobile__caption :is(ul, ol, .wp-block-list),
-.case-mobile-signature__prose :is(ul, ol, .wp-block-list) {
+.case-content__prose :where(ul, ol, .wp-block-list),
+.case-mobile__caption :where(ul, ol, .wp-block-list),
+.case-mobile-signature__prose :where(ul, ol, .wp-block-list) {
   margin: 0 0 1.15em;
   padding-left: 0;
   list-style: none;
