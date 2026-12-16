@@ -6,6 +6,7 @@ import { stripTags } from '~/domain/portfolio/presentation';
 
 const { page, pending, error } = useAbout();
 const { revealing } = usePageContentReveal();
+const { localizeAboutLinks, onAboutLinkClick } = useAboutContentLinks();
 
 const titlePlain = computed(() => {
   if (!page.value) return 'О нас';
@@ -26,7 +27,7 @@ const ogImage = computed(() =>
 );
 
 const contentHtml = computed(() =>
-  page.value?.contentHtml ? demoteCmsH1(page.value.contentHtml) : null,
+  page.value?.contentHtml ? localizeAboutLinks(demoteCmsH1(page.value.contentHtml)) : null,
 );
 
 usePageSeo({
@@ -66,6 +67,7 @@ const indexKicker = useUiString('chrome_index_kicker');
           v-if="contentHtml"
           class="archive-intro case-content__prose"
           v-html="contentHtml"
+          @click="onAboutLinkClick"
         />
       </EditorialHero>
 

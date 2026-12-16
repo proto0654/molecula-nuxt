@@ -2,6 +2,8 @@
 import type { AboutSkill } from '~/types/wp';
 import { padCaseIndex } from '~/domain/portfolio/presentation';
 
+const { localizeAboutLinks, onAboutLinkClick } = useAboutContentLinks();
+
 defineProps<{
   skill: AboutSkill;
   index: number;
@@ -22,7 +24,8 @@ defineProps<{
         <div
           v-if="skill.textHtml"
           class="archive-row__body case-content__prose"
-          v-html="skill.textHtml"
+          v-html="localizeAboutLinks(skill.textHtml)"
+          @click="onAboutLinkClick"
         />
       </span>
     </div>

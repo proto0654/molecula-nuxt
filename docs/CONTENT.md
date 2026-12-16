@@ -90,6 +90,9 @@ About rows use the shared [listing reveal](MOTION.md) for the divider, number, t
 About links to the services archive alongside its contact CTA. Service details link
 back to About before detail navigation. These are locale-aware `NuxtLink` routes,
 so the persistent molecule receives the same route changes as header navigation.
+About intro and repeater text can also contain app-relative service links such as
+`/services/web-dev`. The About page localizes these links and routes ordinary clicks
+through Nuxt, while modified clicks retain native browser behavior.
 
 Contact order: Index kicker + H1 → intro if text → optional H2 + contacts if rows. Detail repeaters use `archive-row--detail` (dividers between items only — no bottom hairline on last row).
 
