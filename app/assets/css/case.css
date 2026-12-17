@@ -1029,9 +1029,10 @@ html.js-enabled .case-page.is-revealing
 }
 
 /* Tags sit above the title (unlike about/service headers). */
-/* Scoped under .case-header so services.css .editorial-header__tags
-   (imported later) cannot reset the bottom margin to 0. */
-.case-header .case-header__tags {
+/* Three classes to beat archive.css `.editorial-hero__content
+   .editorial-header__tags` and services.css `.editorial-header__tags`,
+   both imported after this file. */
+.editorial-hero__content .case-header .case-header__tags {
   margin: 0 0 3.5rem;
 }
 
