@@ -1030,7 +1030,7 @@ html.js-enabled .case-page.is-revealing
 
 /* Tags sit above the title (unlike about/service headers). */
 .case-header__tags {
-  margin: 0 0 0.85rem;
+  margin: 0 0 1.35rem;
 }
 
 .case-header__title {
