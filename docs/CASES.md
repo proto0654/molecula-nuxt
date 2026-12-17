@@ -4,6 +4,8 @@ Home is 3D spatial navigation. Archive and case pages are HTML/CSS documents **o
 
 Principles: scientific / technical / editorial / minimal. Large type, hairlines, numbered sections, 12-col compositional grid, generous negative space, restrained accent. Not cyberpunk, not dashboard, not agency cards. Do not add decorative HUD chrome for atmosphere.
 
+For a worked editorial example, see the [Tetri portfolio case plan](../tasks/TETRI_PORTFOLIO.md).
+
 ## Components
 
 | File | Role |

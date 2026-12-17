@@ -1,0 +1,9 @@
+[
+  {"file":"tetri-00-cover.png","url":"https://tetri-cafe.ru/","width":1920,"height":1080,"fullPage":false,"field":"featured_media","expect":"ТЕТРИ — семейное кафе","selector":"[data-hero-title]","alt":"Первый экран сайта семейного кафе «Тетри»"},
+  {"file":"tetri-01-home.png","url":"https://tetri-cafe.ru/","width":1440,"height":900,"fullPage":true,"field":"acf.landing_screen","expect":"ТЕТРИ — семейное кафе","selector":"#stories","alt":"Главная «Тетри» с игровой, разделами меню и историями кафе"},
+  {"file":"tetri-02-menu.png","url":"https://tetri-cafe.ru/menu","width":1440,"height":900,"fullPage":true,"field":"acf.repeater[0].repeater_field","expect":"Меню — ТЕТРИ","selector":"a[href$='/menu/detskoe-menyu']","alt":"Общее меню кафе «Тетри» с подборками блюд по категориям"},
+  {"file":"tetri-03-kids.png","url":"https://tetri-cafe.ru/menu/detskoe-menyu","width":1440,"height":900,"fullPage":true,"field":"acf.repeater[1].repeater_field","expect":"Детское меню — Меню","selector":"#menu-grid-heading","alt":"Детское меню «Тетри» с фотографиями блюд и ценами"},
+  {"file":"tetri-04-dish.png","url":"https://tetri-cafe.ru/menu/detskoe-menyu/zaika-s-makaronami","width":1440,"height":900,"fullPage":true,"field":"acf.repeater[2].repeater_field","expect":"Зайка с макаронами","selector":"main h1","alt":"Блюдо «Зайка с макаронами», цена и другие блюда детского меню"},
+  {"file":"tetri-05-privacy.png","url":"https://tetri-cafe.ru/privacy","width":1440,"height":900,"fullPage":true,"field":"acf.repeater[3].repeater_field","expect":"Политика конфиденциальности","selector":"main h1","alt":"Политика конфиденциальности кафе «Тетри»"},
+  {"file":"tetri-06-home-mobile.png","url":"https://tetri-cafe.ru/","width":390,"height":844,"mobile":true,"fullPage":true,"field":"acf.screen-mobile","expect":"ТЕТРИ — семейное кафе","selector":"#contacts","alt":"Мобильная главная «Тетри» от шапки с бронированием до карты и контактов"}
+]
