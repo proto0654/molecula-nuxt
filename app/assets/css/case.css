@@ -1029,8 +1029,10 @@ html.js-enabled .case-page.is-revealing
 }
 
 /* Tags sit above the title (unlike about/service headers). */
-.case-header__tags {
-  margin: 0 0 1.35rem;
+/* Scoped under .case-header so services.css .editorial-header__tags
+   (imported later) cannot reset the bottom margin to 0. */
+.case-header .case-header__tags {
+  margin: 0 0 3.5rem;
 }
 
 .case-header__title {
