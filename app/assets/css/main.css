@@ -339,7 +339,7 @@
 
 /*
  * One shared keyframe and no per-particle WAAPI objects or `will-change`
- * layers. JS only sets the four travel vars, the peak opacity and duration.
+ * layers. Vertical offset at progress t: fall * t^2 - lift * 4t(1 - t).
  */
 .hairline-dust__particle {
   position: absolute;
@@ -352,7 +352,7 @@
   animation-name: wl-dust-fall;
   animation-duration: 900ms;
   animation-timing-function: linear;
-  animation-fill-mode: forwards;
+  animation-fill-mode: both;
 }
 
 .hairline-dust__particle.is-accent {
@@ -370,13 +370,13 @@
   20% {
     transform: translate(
       calc(var(--dust-travel) * 0.2 + var(--dust-drift) * 0.04),
-      calc(var(--dust-fall) * 0.04)
+      calc(var(--dust-fall) * 0.04 - var(--dust-lift) * 0.64)
     );
   }
   45% {
     transform: translate(
       calc(var(--dust-travel) * 0.45 + var(--dust-drift) * 0.2025),
-      calc(var(--dust-fall) * 0.2025)
+      calc(var(--dust-fall) * 0.2025 - var(--dust-lift) * 0.99)
     );
   }
   60% {
@@ -385,7 +385,7 @@
   70% {
     transform: translate(
       calc(var(--dust-travel) * 0.7 + var(--dust-drift) * 0.49),
-      calc(var(--dust-fall) * 0.49)
+      calc(var(--dust-fall) * 0.49 - var(--dust-lift) * 0.84)
     );
     opacity: calc(var(--dust-peak) * 0.55);
   }

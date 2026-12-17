@@ -56,6 +56,7 @@ type LineEdge = 'top' | 'bottom';
 type LineDraw = {
   owner: HTMLElement;
   pseudo: Pseudo;
+  listing: boolean;
   edge: LineEdge;
   delay: number;
   duration: number;
@@ -65,6 +66,7 @@ type LineDraw = {
 type LayerState = {
   timers: Set<number>;
   particles: Set<HTMLElement>;
+  rowsUntilBurst: number;
 };
 
 type PendingReveal = {
@@ -173,11 +175,22 @@ function readLineDraw(owner: HTMLElement, pseudo: Pseudo): LineDraw | null {
   return {
     owner,
     pseudo,
+    listing: owner.classList.contains('archive-row'),
     edge: style.top !== 'auto' ? 'top' : 'bottom',
     delay: Math.max(0, parseTime(delays[index] ?? '0s')),
     duration,
     easing: parseEasing(easings[index] ?? 'linear'),
   };
+}
+
+/** A single fan near the middle of the wipe, followed by 2–4 quiet rows. */
+function nextBurstSlot(state: LayerState, count: number): number {
+  if (state.rowsUntilBurst > 0) {
+    state.rowsUntilBurst -= 1;
+    return -1;
+  }
+  state.rowsUntilBurst = 2 + Math.floor(Math.random() * 3);
+  return Math.floor(count * (0.34 + Math.random() * 0.32));
 }
 
 function scheduleLine(
@@ -191,37 +204,50 @@ function scheduleLine(
   const width = line.owner.clientWidth;
   if (width < 1) return;
 
+  const { listing } = line;
+  const variation = listing ? Math.floor(Math.random() * 3) - 1 : 0;
   const count = Math.max(
     MIN_PARTICLES,
-    Math.min(MAX_PARTICLES, Math.round(width / PARTICLE_SPACING_PX)),
+    Math.min(MAX_PARTICLES, Math.round(width / PARTICLE_SPACING_PX) + variation),
   );
   const state = getLayerState(layer);
-  const emitWindow = line.duration * EMIT_WINDOW_RATIO;
-  const slot = emitWindow / count;
+  const burstSlot = listing ? nextBurstSlot(state, count) : -1;
+  // The eased tip barely moves at first. Vary the onset to avoid a column
+  // of grains at the left edge, even when adjacent rows have equal counts.
+  const onset = listing ? Math.random() * 0.16 : 0;
+  const end = listing ? 0.64 + Math.random() * 0.2 : EMIT_WINDOW_RATIO;
+  const bias = listing ? 1.05 + Math.random() * 0.65 : EMIT_PROGRESS_BIAS;
 
   for (let i = 0; i < count; i += 1) {
-    const biased = Math.pow((i + 0.5) / count, EMIT_PROGRESS_BIAS);
-    const due = lineStart + emitWindow * biased + (Math.random() - 0.5) * slot * 0.5;
+    const progress = listing
+      ? Math.pow((i + Math.random()) / count, bias)
+      : Math.pow((i + 0.5) / count, bias) + (Math.random() - 0.5) * 0.5 / count;
+    const due = lineStart + line.duration * (onset + (end - onset) * progress);
     const wait = Math.max(0, due - performance.now());
     const timer = window.setTimeout(() => {
       state.timers.delete(timer);
-      spawnParticle(layer, line, lineStart);
+      emitDust(layer, line, lineStart, due, i === burstSlot);
     }, wait);
     state.timers.add(timer);
   }
 }
 
-function spawnParticle(
+function emitDust(
   layer: HTMLElement,
   line: LineDraw,
   lineStart: number,
+  scheduledAt: number,
+  burst: boolean,
 ): void {
   if (!layer.isConnected || !line.owner.isConnected) return;
   if (prefersReducedMotion()) return;
   if (liveParticles.size >= MAX_ACTIVE_PARTICLES) return;
 
-  const rawProgress = (performance.now() - lineStart) / line.duration;
-  if (rawProgress > 1) return;
+  const now = performance.now();
+  if (now > lineStart + line.duration) return;
+  // Late timers can land together. Keep each grain on its own point of the wipe.
+  const age = line.listing ? Math.max(0, now - scheduledAt) : 0;
+  const rawProgress = (now - age - lineStart) / line.duration;
 
   const ownerRect = line.owner.getBoundingClientRect();
   if (ownerRect.width < 1 || ownerRect.height < 1) return;
@@ -253,17 +279,42 @@ function spawnParticle(
     ),
   );
   const y = lineY - layerRect.top + (Math.random() - 0.5) * 4;
+  const origin = { x: startX - layerRect.left, y, room: rightLimit - startX };
+  const lift = line.listing ? Math.random() * 30 - 12 : 0;
+  spawnParticle(layer, origin, -age, lift, burst);
+  if (!burst) return;
 
-  const fast = Math.random() < FAST_PARTICLE_CHANCE;
+  // Let the lead grain pull ahead. CSS staggers the rest without more timers.
+  const extra = lineWidth < 600 ? 2 : 3 + Math.floor(Math.random() * 2);
+  const spreadMs = 45 + Math.random() * 45;
+  for (let i = 0; i < extra; i += 1) {
+    const fanLift = -24 + 58 * (i + Math.random() * 0.5) / (extra - 0.5);
+    const lag = spreadMs * (i + 1) / extra;
+    spawnParticle(layer, origin, lag - age, fanLift);
+  }
+}
+
+function spawnParticle(
+  layer: HTMLElement,
+  { x, y, room }: { x: number; y: number; room: number },
+  delay: number,
+  lift: number,
+  lead = false,
+): void {
+  if (liveParticles.size >= MAX_ACTIVE_PARTICLES) return;
+
+  const fast = lead || Math.random() < FAST_PARTICLE_CHANCE;
   const rawTravel = fast
     ? FAST_TRAVEL_MIN + Math.random() * FAST_TRAVEL_SPAN
     : PARTICLE_TRAVEL_MIN + Math.random() * PARTICLE_TRAVEL_SPAN;
   const drift = (Math.random() - 0.5) * PARTICLE_DRIFT_SPAN;
   const travel = Math.min(
     rawTravel,
-    Math.max(0, rightLimit - startX - Math.max(0, drift)),
+    Math.max(0, room - Math.max(0, drift)),
   );
-  const x = startX - layerRect.left;
+  // Add kick * t(1 - t) to the existing quadratic path. The lead grain
+  // releases quickly, then slows down without extending the landing point.
+  const kick = lead ? travel * (0.65 + Math.random() * 0.25) : 0;
 
   const life = fast
     ? FAST_LIFE_MIN + Math.random() * FAST_LIFE_SPAN
@@ -274,6 +325,7 @@ function spawnParticle(
     PARTICLE_SIZE_MIN +
     Math.floor(Math.random() * (PARTICLE_SIZE_MAX - PARTICLE_SIZE_MIN + 1));
   const duration = Math.round(life);
+  if (duration + delay <= 0) return;
 
   const state = getLayerState(layer);
   const particle = document.createElement('span');
@@ -283,11 +335,13 @@ function spawnParticle(
   particle.style.top = `${Math.round(y)}px`;
   particle.style.width = `${size}px`;
   particle.style.height = `${size}px`;
-  particle.style.setProperty('--dust-travel', `${Math.round(travel)}px`);
+  particle.style.setProperty('--dust-travel', `${Math.round(travel + kick)}px`);
   particle.style.setProperty('--dust-fall', `${Math.round(fall)}px`);
-  particle.style.setProperty('--dust-drift', `${Math.round(drift)}px`);
+  particle.style.setProperty('--dust-lift', `${Math.round(lift)}px`);
+  particle.style.setProperty('--dust-drift', `${Math.round(drift - kick)}px`);
   particle.style.setProperty('--dust-peak', peakOpacity.toFixed(2));
   particle.style.animationDuration = `${duration}ms`;
+  if (delay) particle.style.animationDelay = `${Math.round(delay)}ms`;
 
   layer.append(particle);
   liveParticles.add(particle);
@@ -299,14 +353,18 @@ function spawnParticle(
     state.particles.delete(particle);
     liveParticles.delete(particle);
     particle.remove();
-  }, duration + 60);
+  }, duration + delay + 60);
   state.timers.add(cleanupTimer);
 }
 
 function getLayerState(layer: HTMLElement): LayerState {
   let state = layerStates.get(layer);
   if (!state) {
-    state = { timers: new Set(), particles: new Set() };
+    state = {
+      timers: new Set(),
+      particles: new Set(),
+      rowsUntilBurst: Math.floor(Math.random() * 3),
+    };
     layerStates.set(layer, state);
   }
   return state;

@@ -188,7 +188,11 @@ export function useListingReveal(
 
   function bindMutation(scope: HTMLElement) {
     if (mo) return;
-    mo = new MutationObserver(() => queueClassify());
+    // Dust grains mount and expire during every wipe. Only content can add rows.
+    const dust = scope.querySelector('.hairline-dust');
+    mo = new MutationObserver((records) => {
+      if (records.some(({ target }) => target !== dust)) queueClassify();
+    });
     mo.observe(scope, { childList: true, subtree: true });
   }
 
