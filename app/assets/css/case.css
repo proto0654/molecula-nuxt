@@ -1033,7 +1033,7 @@ html.js-enabled .case-page.is-revealing
    .editorial-header__tags` and services.css `.editorial-header__tags`,
    both imported after this file. */
 .editorial-hero__content .case-header .case-header__tags {
-  margin: 0 0 3.5rem;
+  margin: 0 0 2.33rem;
 }
 
 .case-header__title {
